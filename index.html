@@ -1,24 +1,37 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta http-equiv="Content-Security-Policy" content="default-src &#39;self&#39;; script-src &#39;self&#39;; worker-src &#39;self&#39;; style-src &#39;self&#39; &#39;unsafe-inline&#39;; font-src &#39;self&#39; data:; img-src &#39;self&#39; data: https://a.espncdn.com; connect-src &#39;self&#39; https://site.api.espn.com https://site.web.api.espn.com https://sports.core.api.espn.com https://a.espncdn.com https://www.thesportsdb.com https://api.openligadb.de https://raw.githubusercontent.com https://cdn.jsdelivr.net; base-uri &#39;none&#39;; form-action &#39;none&#39;">
-
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>Halfspace</title>
-    <meta name="description" content="Football scores and match analysis. No ads, no account, no trackers." />
-    <meta name="theme-color" content="#0f0e10" media="(prefers-color-scheme: dark)" />
-    <meta name="theme-color" content="#f3f1f0" media="(prefers-color-scheme: light)" />
-    <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <meta name="apple-mobile-web-app-title" content="Halfspace" />
+    <title>Halfspace is now Halfvolley</title>
+    <link rel="canonical" href="https://halfvolley.pages.dev/" />
     <link rel="icon" href="./icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="./icon-192.png" />
     <link rel="manifest" href="./manifest.webmanifest" />
-    <script type="module" crossorigin src="./assets/index-ZC0TfI-m.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BuEe5Lie.css">
+    <meta name="theme-color" content="#0f0e10" />
+    <noscript><meta http-equiv="refresh" content="0; url=https://halfvolley.pages.dev/" /></noscript>
+    <style>html{background:#0f0e10;color:#fff;font:17px/1.55 system-ui,sans-serif}main{box-sizing:border-box;min-height:100vh;max-width:420px;margin:auto;padding:32px 24px;display:grid;align-content:center;gap:18px}main[hidden]{display:none}h1{margin:0;font-size:30px;line-height:1.15}p,ol{margin:0}ol{padding-left:22px;display:grid;gap:8px}b{white-space:nowrap}a{color:#141214;background:#fff;padding:14px 22px;border-radius:26px;text-align:center;text-decoration:none;font-weight:600}</style>
   </head>
   <body>
-    <div id="root"></div>
+    <main hidden>
+      <h1>Halfspace is now Halfvolley</h1>
+      <p>Same app, new name and a shorter address. To put the new one on your Home Screen:</p>
+      <ol><li>Open Safari and go to <b>halfvolley.pages.dev</b></li><li>Tap Share, then Add to Home Screen</li><li>Delete this old icon</li></ol>
+      <a href="https://halfvolley.pages.dev/">Take a look now</a>
+    </main>
+    <script>
+      // Pass on the teams and settings saved at this address. src/lib/moved.ts reads them at the other end.
+      var saved = '', ignore = function () {};
+      try { saved = localStorage.getItem('halfspace:prefs') || ''; } catch (e) { /* private mode */ }
+      var next = 'https://halfvolley.pages.dev/' + (saved ? '#' + new URLSearchParams({ moved: saved, to: location.hash }) : location.hash);
+      // Clear away the old app's worker and the files it saved.
+      if (navigator.serviceWorker) navigator.serviceWorker.getRegistrations().then(function (all) { all.forEach(function (r) { r.unregister(); }); }).catch(ignore);
+      if (window.caches) caches.keys().then(function (all) { all.forEach(function (k) { caches.delete(k); }); }).catch(ignore);
+      // Opened from a Home Screen icon, forwarding would show the new site inside a browser bar, so explain the move instead.
+      if (navigator.standalone || matchMedia('(display-mode: standalone)').matches) {
+        document.querySelector('a').href = next;
+        document.querySelector('main').hidden = false;
+      } else location.replace(next);
+    </script>
   </body>
 </html>
